@@ -682,6 +682,52 @@
             margin-top: 14px; width: 100%; height: 38px; border: none; border-radius: 8px;
             background: var(--primary-color); color: #ffffff; font-size: 15px; font-weight: bold; cursor: pointer;
         }
+
+        /* ===== 🌸 問候圖頁：最下列 9 顆（早安、日安、晚安、圖庫、相片、橫幅、LINE、下載、✕）；窄螢幕時 9 顆平分一列（最大 36px），橫幅鈕只留圖示 ===== */
+        .btn-close-square svg { width: 26px; height: 26px; display: block; }
+        @media (max-width: 429px) {
+            .modal-content { --bsz: min(36px, calc((min(500px, 100vw - 36px) - 16px) / 9)); }   /* 最下列 9 顆平分：列寬＝圖頁寬（最寬 500）－16px 間隙，最大 36px */
+            .modal-actions .btn-greeting-option, .modal-actions .btn-square-action, .modal-actions .btn-toggle-aspect, .custom-bg-panel .btn-square-action {
+                width: var(--bsz) !important; min-width: 0 !important; max-width: 36px !important;
+                height: var(--bsz) !important; min-height: 0 !important; max-height: none !important;
+                aspect-ratio: 1 / 1; flex: 0 0 auto; padding: 0;
+            }
+            .modal-actions { justify-content: space-between; }   /* 鈕被限制在 36px 時，多出來的空隙平均分在鈕與鈕之間，✕ 才會貼齊右緣（相片調整面板的重設鈕在它正上方） */
+            .modal-actions .btn-toggle-aspect span { display: none; }
+            .custom-bg-clear { width: 44%; height: 44%; font-size: 10px; }   /* 鈕變小時，右上角的清除 ✕ 也跟著縮小，不要蓋到按鈕中心（點中間要能重選照片） */
+            .modal-actions .btn-greeting-option svg, .modal-actions .btn-toggle-aspect svg { width: 76% !important; height: 76% !important; }
+            .modal-actions .btn-line-square svg { width: 78% !important; height: 78% !important; }
+            .modal-actions .btn-download-square svg { width: 67% !important; height: 67% !important; }
+            .modal-actions .btn-close-square svg { width: 72% !important; height: 72% !important; }
+        }
+        /* ===== 🌸 選背景圖面板 ===== */
+        .bg-picker { display: none; width: 100%; flex-direction: column; box-sizing: border-box; border: 1px solid #e5e7eb; border-radius: 8px; background: #ffffff; overflow: hidden; }
+        .bgp-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 10px; color: #1b365d; font-size: 14px; }
+        .bgp-close { border: none; background: #e5e7eb; color: #334155; border-radius: 6px; padding: 2px 9px; font-size: 14px; font-weight: bold; cursor: pointer; }
+        .bgp-tabs { display: flex; gap: 4px; padding: 2px 8px 6px; }
+        .bgp-tab { flex: 1; min-width: 0; border: none; border-radius: 6px; padding: 6px 0; font-size: 12.5px; font-weight: bold; background: #eef1f5; color: #1b365d; cursor: pointer; white-space: nowrap; }
+        .bgp-tab.active { background: #1b365d; color: #ffffff; }
+        .bgp-grid { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 0 8px 6px; align-content: start; }
+        .bgp-tile { position: relative; display: block; width: 100%; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #e5e7eb; cursor: pointer; }
+        .bgp-tile::before { content: ''; display: block; padding-top: 155.5%; }
+        .bgp-tile img { position: absolute; left: 0; top: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+        .bgp-tile.cur { outline: 3px solid #1b365d; outline-offset: -3px; }
+        .bgp-no { position: absolute; left: 4px; bottom: 2px; font-size: 10px; font-weight: bold; color: #ffffff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
+        .bgp-cur { position: absolute; right: 3px; top: 3px; background: #1b365d; color: #ffffff; font-size: 10px; line-height: 1.5; padding: 0 4px; border-radius: 4px; }
+        .bgp-foot { padding: 4px 8px 8px; text-align: center; }
+        #btnBgGallery.open { background-color: #1b365d !important; }   /* 面板打開時，灰底變藍底（同按下的早安、日安、晚安鈕）、20 格全變白色 */
+        #btnBgGallery.open rect { fill: #ffffff; }
+        .bgp-random { border: none; border-radius: 6px; background: #eef1f5; color: #1b365d; font-size: 12.5px; font-weight: bold; padding: 7px 16px; cursor: pointer; }
+
+        /* ===== 🌸 手機長按顯示提示字（和滑鼠停上去的字一樣）：泡泡 ===== */
+        #touchTip {
+            position: fixed; left: 0; top: 0; z-index: 100000; box-sizing: border-box; max-width: min(280px, calc(100vw - 16px));
+            padding: 6px 10px; border-radius: 6px; background: rgba(30, 41, 59, 0.96); color: #ffffff;
+            font-size: 13px; font-weight: normal; line-height: 1.35; text-align: center; pointer-events: none;
+            opacity: 0; visibility: hidden; transition: opacity 0.12s ease;
+        }
+        #touchTip.show { opacity: 1; visibility: visible; }
+        button, .quote-number, .header-avatar { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }   /* 長按時不要選字、不要跳系統選單 */
     </style>
 </head>
 <body>
@@ -698,7 +744,7 @@
             <h1>JS 語錄產生器</h1>
             <p class="subtitle subtitle-one-line">輸入心境或選關鍵詞後按獲得啟發鈕得到智慧指引</p>
         </div>
-        <img src="avatar.jpg" alt="Header Avatar" class="header-avatar" title="前往 www.rayshieh.com" onclick="window.open('https://www.rayshieh.com', '_blank', 'noopener')">
+        <img src="avatar.jpg" alt="Header Avatar" class="header-avatar" title="www.rayshieh.com" onclick="window.open('https://www.rayshieh.com', '_blank', 'noopener')">
         <!-- 🌸 右上：按鈕堆（版本資訊在它下面、獲得啟發鈕上面） -->
         <div class="install-area">
             <!-- 🌸 右上按鈕堆（由上到下）：安裝鈕（未安裝才有）、收藏鈕（有收藏才有）、字大小鈕三個 A（小、中、大，目前選到的是藍框白底；只放大金句卡片的文字） -->
@@ -707,9 +753,9 @@
             </button>
             <button class="btn-favs is-hidden" id="btnFavs" type="button" onclick="showFavorites()" title="我的收藏" aria-label="我的收藏">我<span class="fav-heart" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 21s-7.5-4.6-10-9.2C.3 8.3 2.2 4.5 6 4.5c2.1 0 3.6 1.1 4.5 2.6.9-1.5 2.4-2.6 4.5-2.6 3.8 0 5.7 3.8 4 7.3-2.5 4.6-10 9.2-10 9.2z"/></svg></span>收藏</button>
             <div class="font-ctl" id="fontSizeCtl" role="group" aria-label="字大小">
-                <button type="button" class="fs-seg" data-level="0" onclick="setFontLevel(0)" title="字小（標準）" aria-label="字小"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7.0 14.36 L9.0 7.64 L11.0 14.36 M7.64 12.21 L10.36 12.21" stroke-width="1.28"/></svg></button>
-                <button type="button" class="fs-seg" data-level="1" onclick="setFontLevel(1)" title="字大" aria-label="字大"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.25 14.12 L9.0 4.88 L11.75 14.12 M7.13 11.16 L10.87 11.16" stroke-width="1.76"/></svg></button>
-                <button type="button" class="fs-seg" data-level="2" onclick="setFontLevel(2)" title="字特大" aria-label="字特大"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 13.88 L9.0 2.12 L12.5 13.88 M6.62 10.12 L11.38 10.12" stroke-width="2.24"/></svg></button>
+                <button type="button" class="fs-seg" data-level="0" onclick="setFontLevel(0)" title="字體大小" aria-label="字小"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M7.0 14.36 L9.0 7.64 L11.0 14.36 M7.64 12.21 L10.36 12.21" stroke-width="1.28"/></svg></button>
+                <button type="button" class="fs-seg" data-level="1" onclick="setFontLevel(1)" title="字體大小" aria-label="字大"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M6.25 14.12 L9.0 4.88 L11.75 14.12 M7.13 11.16 L10.87 11.16" stroke-width="1.76"/></svg></button>
+                <button type="button" class="fs-seg" data-level="2" onclick="setFontLevel(2)" title="字體大小" aria-label="字特大"><svg viewBox="0 0 18 18" width="18" height="18" aria-hidden="true" focusable="false"><path d="M5.5 13.88 L9.0 2.12 L12.5 13.88 M6.62 10.12 L11.38 10.12" stroke-width="2.24"/></svg></button>
             </div>
         </div>
     </div>
@@ -721,7 +767,7 @@
             <div class="app-version" id="appVersion"></div>
             <button class="btn-submit" id="searchBtn" type="button" onclick="doSearch()">獲得啟發</button>
             <div class="input-action-tools">
-                <button class="btn-speak" id="btnSpeakInput" type="button" onclick="speakInputText(this)" title="點擊朗讀輸入內容">🔊</button>
+                <button class="btn-speak" id="btnSpeakInput" type="button" onclick="speakInputText(this)" title="朗讀">🔊</button>
                 <input type="checkbox" class="card-checkbox" id="customInputCheckbox" data-card-id="custom_input" onchange="handleCustomCheckboxChange(this)" title="勾選將輸入文字生成問候圖">
             </div>
         </div>
@@ -763,6 +809,13 @@
             <img id="morningImgOverlay" alt="問候圖（長按可儲存）" />
             <div id="bgNoLabel" class="bg-no-label"></div>
         </div>
+        <!-- 🌸 選背景圖（圖庫）：打開時蓋住圖的位置；分頁＋縮圖，點一張就換成那張背景 -->
+        <div class="bg-picker" id="bgPicker" role="dialog" aria-label="選背景圖">
+            <div class="bgp-head"><b>選背景圖</b><button type="button" class="bgp-close" onclick="closeBgPicker()" aria-label="關閉選背景圖">✕</button></div>
+            <div class="bgp-tabs" id="bgpTabs"></div>
+            <div class="bgp-grid" id="bgpGrid"></div>
+            <div class="bgp-foot"><button type="button" class="bgp-random" onclick="bgPickerRandom()">🎲 隨機換一張</button></div>
+        </div>
         <input type="file" id="customBgInput" accept="image/*" style="display:none" onchange="onCustomBgFile(this)">
         <div class="custom-bg-panel" id="customBgPanel" style="display:none">
             <div class="cbp-hint">可拖動或縮放圖片調整位置。照片只在這支手機處理，<br>本站不會儲存或使用。選用之照片須自行負責。</div>
@@ -783,7 +836,7 @@
                 </svg>
             </button>
 
-            <button class="btn-greeting-option" id="btnGreetAfternoon" onclick="selectGreetingText('日安')" title="問安">
+            <button class="btn-greeting-option" id="btnGreetAfternoon" onclick="selectGreetingText('日安')" title="日安">
                 <svg viewBox="0 0 100 100">
                     <g fill="#F59E0B">
                         <rect x="46" y="2" width="8" height="16" rx="4"></rect>
@@ -810,6 +863,32 @@
                 </svg>
             </button>
 
+            <!-- 🌸 圖庫鈕：打開選背景圖面板（在相片鈕左邊） -->
+            <button class="btn-greeting-option" id="btnBgGallery" type="button" onclick="openBgPicker()" title="選背景圖" aria-label="選背景圖">
+                <svg viewBox="0 0 100 100" aria-hidden="true">
+                    <rect x="25.0" y="6.0" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
+                    <rect x="38.1" y="6.0" width="10.6" height="15.6" rx="2" fill="#a9bcd6"></rect>
+                    <rect x="51.2" y="6.0" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <rect x="64.4" y="6.0" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
+                    <rect x="25.0" y="24.1" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
+                    <rect x="38.1" y="24.1" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <rect x="51.2" y="24.1" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
+                    <rect x="64.4" y="24.1" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <rect x="25.0" y="42.2" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
+                    <rect x="38.1" y="42.2" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
+                    <rect x="51.2" y="42.2" width="10.6" height="15.6" rx="2" fill="#7a94b8"></rect>
+                    <rect x="64.4" y="42.2" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
+                    <rect x="25.0" y="60.3" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <rect x="38.1" y="60.3" width="10.6" height="15.6" rx="2" fill="#a9bcd6"></rect>
+                    <rect x="51.2" y="60.3" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <rect x="64.4" y="60.3" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
+                    <rect x="25.0" y="78.4" width="10.6" height="15.6" rx="2" fill="#7a94b8"></rect>
+                    <rect x="38.1" y="78.4" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
+                    <rect x="51.2" y="78.4" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
+                    <rect x="64.4" y="78.4" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                </svg>
+            </button>
+
             <!-- 🌸 用自己的照片當背景：照片只在這支手機裡處理，不會上傳、不會儲存；選了之後按鈕變成縮圖，右上角 ✕ 可改回預設背景圖 -->
             <button class="btn-greeting-option btn-custom-bg" id="btnCustomBg" type="button" onclick="chooseCustomBackground()" title="自行選用圖片當背景（照片只在這支手機上處理，不會上傳或備份）" aria-label="自行選用圖片當背景">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
@@ -820,7 +899,7 @@
                 <span class="custom-bg-clear" id="customBgClear" onclick="clearCustomBackground(event)" title="改回預設背景圖" role="button" aria-label="改回預設背景圖">✕</span>
             </button>
 
-            <button class="btn-toggle-aspect" id="toggleAspectBtn" onclick="toggleImageAspectMode()">
+            <button class="btn-toggle-aspect" id="toggleAspectBtn" onclick="toggleImageAspectMode()" title="切換成橫幅" aria-label="切換成橫幅">
                 <svg viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <rect x="2" y="3" width="20" height="14" rx="1.5" stroke-width="2.2"></rect>
                     <path d="M12 17v3" stroke-width="2.2"></path>
@@ -844,7 +923,7 @@
                 </svg>
             </button>
             <!-- 🌸 灰色正方形取消按鈕 -->
-            <button class="btn-square-action btn-close-square" onclick="closeMorningModal()" title="關閉">✕</button>
+            <button class="btn-square-action btn-close-square" onclick="closeMorningModal()" title="關閉" aria-label="關閉"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 3.5 L20.5 20.5 M20.5 3.5 L3.5 20.5" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"></path></svg></button>
         </div>
     </div>
 </div>
@@ -1532,7 +1611,7 @@ function renderCardsDirectly(selected, primaryCard) {
         var rightSide = document.createElement('div'); rightSide.className = 'card-right-side';
 
         var speakBtn = document.createElement('button');
-        speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '點擊朗讀';
+        speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '朗讀';
         (function(textToSpeak, btn){ speakBtn.onclick = function() { speakText(textToSpeak, btn); }; })(item.content, speakBtn);
 
         var checkbox = document.createElement('input');
@@ -2072,7 +2151,7 @@ function generateAiAphorism() {
     speakBtn.className = 'btn-speak';
     speakBtn.innerHTML = '🔊';
     speakBtn.type = 'button';
-    speakBtn.title = '點擊朗讀';
+    speakBtn.title = '朗讀';
     speakBtn.onclick = function() { speakText(generatedText, speakBtn); };
 
     var aiCheckbox = document.createElement('input');
@@ -2163,7 +2242,17 @@ function drawLandscapeBackground(ctx, width, height, callback) {
     }
 
     if (candidates.length === 0) candidates = backgroundImages;
-    var chosenBg = candidates[Math.floor(Math.random() * candidates.length)];
+    // 🌸 在圖庫選過背景圖就用那張（關掉問候圖頁才清掉）；沒選過就隨機抽，「隨機換一張」時這次不再抽到目前這張
+    var chosenBg = pinnedBackgroundNo ? backgroundImages.find(function(b) { return b.no === pinnedBackgroundNo; }) : null;
+    if (!chosenBg) {
+        var pool = candidates;
+        if (excludeBackgroundNo && candidates.length > 1) {
+            var rest = candidates.filter(function(b) { return b.no !== excludeBackgroundNo; });
+            if (rest.length) pool = rest;
+        }
+        excludeBackgroundNo = null;
+        chosenBg = pool[Math.floor(Math.random() * pool.length)];
+    }
     var randomImgUrl = chosenBg.url;
     currentBackgroundNo = chosenBg.no;
     // 🌸 裁切位置：focusX／focusY 為 0～1（0＝最左／最上，0.5＝置中，1＝最右／最下），沒設定就置中
@@ -2292,6 +2381,7 @@ function openCustomBgPicker() {
 }
 // 第一次按相片鈕：先顯示說明視窗，按「我了解」後才開選檔視窗，並記在這支手機上，之後不再詢問（記不下來時就每次都問）
 function chooseCustomBackground() {
+    closeBgPicker();
     var acked = false;
     try { acked = localStorage.getItem(CUSTOM_BG_ACK_KEY) === '1'; } catch (e) {}
     if (acked) { openCustomBgPicker(); return; }
@@ -2651,6 +2741,7 @@ function ensureKaiFontLoaded(sampleText) {
 }
 
 function selectGreetingText(greetingCategory) {
+    closeBgPicker();
     if (currentSelectedGreeting === greetingCategory) {
         // 🌸 節日那天按「日安」：先出今天的節日祝福，再按一次換下一個；都出完是原本的日安字，再按一次才取消
         if (greetingCategory === '日安' && currentFestivalStep < festivalsToday().length) {
@@ -2678,6 +2769,7 @@ function updateGreetingButtonsUI() {
 }
 
 function toggleImageAspectMode() {
+    closeBgPicker();
     currentAspectMode = (currentAspectMode === 'portrait') ? 'landscape' : 'portrait';
     var toggleBtn = document.getElementById('toggleAspectBtn');
     
@@ -2689,6 +2781,10 @@ function toggleImageAspectMode() {
         }
     }
     
+    if (toggleBtn) {
+        toggleBtn.title = (currentAspectMode === 'portrait') ? '切換成橫幅' : '切換成直式';     // 滑鼠停上去的字：按下去會變成什麼
+        toggleBtn.setAttribute('aria-label', toggleBtn.title);
+    }
     openMorningModal(currentModalText, currentAspectMode, currentSelectedCardId);
 }
 
@@ -3118,11 +3214,14 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
 }
 
 function closeMorningModal() {
+    closeBgPicker();
+    pinnedBackgroundNo = null; excludeBackgroundNo = null;     // 關掉圖頁：在圖庫選的背景圖不再保留
     document.getElementById('morningModal').style.display = 'none';
     clearCustomBackground(null, true);       // 關掉圖頁就把使用者的照片從記憶體清掉
 }
 
 function downloadCurrentMorningImage() {
+    closeBgPicker();      // 選背景圖的面板開著時，先關掉，回到問候圖再下載／傳送，才看得到是哪一張
     if (!currentModalText && currentSelectedGreeting === "") return;
     
     var canvas = document.getElementById('morningCanvas');
@@ -3202,6 +3301,7 @@ function copyMorningImageToClipboard() {
 //    手機 → 跳出分享選單，選 LINE → 選好友，直接傳出問候圖
 //    電腦 → 把問候圖複製到剪貼簿，到電腦版 LINE 貼上
 function shareToLine() {
+    closeBgPicker();      // 選背景圖的面板開著時，先關掉，回到問候圖再下載／傳送，才看得到是哪一張
     if (isLineInAppBrowser()) {
         var goText = confirm('LINE 內建瀏覽器無法直接分享圖片。\n\n按「確定」：改傳文字\n按「取消」：可先改用瀏覽器開啟，再分享圖片');
         if (goText) shareTextToLine();
@@ -3702,7 +3802,7 @@ function createExtraCardElement(item) {
     var rightSide = document.createElement('div'); rightSide.className = 'card-right-side';
 
     var speakBtn = document.createElement('button');
-    speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '點擊朗讀';
+    speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '朗讀';
     (function(textToSpeak, btn){ speakBtn.onclick = function() { speakText(textToSpeak, btn); }; })(item.content, speakBtn);
 
     var checkbox = document.createElement('input');
@@ -3932,7 +4032,7 @@ function renderUI(isInitial, explicitPickedTags, isLeastShowMode, resetPlacehold
         var rightSide = document.createElement('div'); rightSide.className = 'card-right-side';
 
         var speakBtn = document.createElement('button');
-        speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '點擊朗讀';
+        speakBtn.className = 'btn-speak'; speakBtn.innerHTML = '🔊'; speakBtn.type = 'button'; speakBtn.title = '朗讀';
         (function(textToSpeak, btn){ speakBtn.onclick = function() { speakText(textToSpeak, btn); }; })(item.content, speakBtn);
 
         var checkbox = document.createElement('input');
@@ -4195,6 +4295,136 @@ function showFavorites() {
     window.scrollTo(0, 0);
 }
 
+// ===== 🌸 自己選背景圖（圖庫）：問候圖頁最下列的圖庫鈕，打開縮圖面板，點一張就換成那張背景 =====
+// 選過的背景圖固定到關掉問候圖頁為止（按早安／日安／晚安、橫幅／直式都不換）；「隨機換一張」回到隨機；選了自己的照片時，點縮圖會把照片換掉
+var pinnedBackgroundNo = null;       // 在圖庫選的背景圖編號
+var excludeBackgroundNo = null;      // 「隨機換一張」時，這次不要再抽到目前這張
+var BG_TABS = ['全部', '早安', '晚安', '日安', '心情', '其他'];
+var bgPickerTab = '全部';
+function bgGroupName(b) { return b.use === '隨機' ? '其他' : b.use; }
+function bgPad(n) { return (n < 10 ? '0' : '') + n; }
+function renderBgPicker() {
+    var tabs = document.getElementById('bgpTabs'), grid = document.getElementById('bgpGrid');
+    if (!tabs || !grid) return;
+    tabs.innerHTML = '';
+    BG_TABS.forEach(function(name) {
+        var t = document.createElement('button');
+        t.type = 'button'; t.className = 'bgp-tab' + (name === bgPickerTab ? ' active' : ''); t.textContent = name;
+        t.onclick = function() { bgPickerTab = name; renderBgPicker(); };
+        tabs.appendChild(t);
+    });
+    grid.innerHTML = '';
+    var curTile = null;
+    backgroundImages.forEach(function(b) {
+        if (bgPickerTab !== '全部' && bgGroupName(b) !== bgPickerTab) return;
+        var tile = document.createElement('button');
+        var isCur = !customBg && b.no === currentBackgroundNo;
+        tile.type = 'button'; tile.className = 'bgp-tile' + (isCur ? ' cur' : '');
+        tile.setAttribute('aria-label', '背景圖 #' + b.no);
+        var img = document.createElement('img');
+        img.src = 'images/thumbs/' + bgPad(b.no) + '.jpg'; img.alt = ''; img.loading = 'lazy';
+        tile.appendChild(img);
+        var no = document.createElement('span'); no.className = 'bgp-no'; no.textContent = '#' + b.no; tile.appendChild(no);
+        if (isCur) { var cur = document.createElement('span'); cur.className = 'bgp-cur'; cur.textContent = '目前'; tile.appendChild(cur); curTile = tile; }
+        tile.onclick = function() { chooseBackground(b.no); };
+        grid.appendChild(tile);
+    });
+    // 縮圖列高要明確指定：不然張數多（例如「全部」50 張）時，格子會被壓扁成橫長條
+    var colW = (grid.clientWidth - 16 - 15) / 4;
+    grid.style.gridAutoRows = Math.max(40, Math.round(colW * 1.555)) + 'px';
+    if (curTile && curTile.scrollIntoView) { try { grid.scrollTop = Math.max(0, curTile.offsetTop - grid.offsetTop - 8); } catch (e) {} }
+}
+function openBgPicker() {
+    var picker = document.getElementById('bgPicker'), wrap = document.querySelector('.modal-canvas-wrapper');
+    if (!picker || !wrap) return;
+    if (picker.style.display === 'flex') { closeBgPicker(); return; }
+    var h = wrap.getBoundingClientRect().height;
+    picker.style.height = Math.round(Math.min(window.innerHeight * 0.72, Math.max(h, 380))) + 'px';
+    wrap.style.display = 'none';
+    picker.style.display = 'flex';
+    var g = document.getElementById('btnBgGallery'); if (g) g.classList.add('open');   // 打開時圖庫鈕變藍底、20 格變白色
+    var cur = customBg ? null : backgroundImages.find(function(b) { return b.no === currentBackgroundNo; });
+    bgPickerTab = cur ? bgGroupName(cur) : '全部';
+    renderBgPicker();
+}
+function closeBgPicker() {
+    var picker = document.getElementById('bgPicker'), wrap = document.querySelector('.modal-canvas-wrapper');
+    if (picker) picker.style.display = 'none';
+    if (wrap) wrap.style.display = '';
+    var g = document.getElementById('btnBgGallery'); if (g) g.classList.remove('open');
+}
+function chooseBackground(no) {
+    if (customBg) clearCustomBackground(null, true);
+    pinnedBackgroundNo = no;
+    closeBgPicker();
+    openMorningModal(currentModalText, currentAspectMode, currentSelectedCardId);
+}
+function bgPickerRandom() {
+    if (customBg) clearCustomBackground(null, true);
+    pinnedBackgroundNo = null;
+    excludeBackgroundNo = currentBackgroundNo;
+    closeBgPicker();
+    openMorningModal(currentModalText, currentAspectMode, currentSelectedCardId);
+}
+
+// ===== 🌸 手機長按顯示提示字：有提示字（title）的鈕，用手指按住約 0.5 秒，鈕上方跳出泡泡顯示同一個字，約 1.6 秒後消失 =====
+// 短按照常動作、不出現提示；長按時不觸發按鈕動作；滑鼠仍用瀏覽器原生的提示；問候圖本身（長按儲存）不受影響
+(function() {
+    var LONG_MS = 500, TIP_MS = 1600, MOVE_PX = 10;
+    var SEL = 'button[title], input[type="checkbox"][title], .quote-number[title], img.header-avatar[title], .custom-bg-clear[title]';
+    var timer = 0, hideTimer = 0, clearBlockTimer = 0, pressEl = null, startX = 0, startY = 0, blockEl = null, tip = null;
+    function ensureTip() {
+        if (tip) return tip;
+        tip = document.createElement('div'); tip.id = 'touchTip'; tip.setAttribute('role', 'tooltip');
+        document.body.appendChild(tip);
+        return tip;
+    }
+    function hideTip() { clearTimeout(hideTimer); if (tip) tip.classList.remove('show'); }
+    function showTip(el) {
+        var text = el.getAttribute('title'); if (!text) return;
+        var t = ensureTip(); t.textContent = text; t.classList.add('show');
+        var r = el.getBoundingClientRect(), tw = t.offsetWidth, th = t.offsetHeight, vw = document.documentElement.clientWidth;
+        var left = Math.min(Math.max(8, r.left + r.width / 2 - tw / 2), Math.max(8, vw - tw - 8));
+        var top = r.top - th - 8; if (top < 8) top = r.bottom + 8;     // 上面放不下就放下面
+        t.style.left = Math.round(left) + 'px'; t.style.top = Math.round(top) + 'px';
+        clearTimeout(hideTimer); hideTimer = setTimeout(hideTip, TIP_MS);
+    }
+    function cancelPress() { clearTimeout(timer); timer = 0; pressEl = null; }
+    document.addEventListener('pointerdown', function(e) {
+        if (e.pointerType === 'mouse') return;
+        cancelPress(); hideTip();
+        var el = (e.target && e.target.closest) ? e.target.closest(SEL) : null;
+        if (!el) return;
+        pressEl = el; startX = e.clientX; startY = e.clientY;
+        timer = setTimeout(function() {
+            timer = 0;
+            if (!pressEl) return;
+            showTip(pressEl);
+            blockEl = pressEl; clearTimeout(clearBlockTimer);   // 這次長按放開時產生的 click 要擋掉，不然會觸發按鈕動作
+        }, LONG_MS);
+    }, true);
+    document.addEventListener('pointermove', function(e) {
+        if (!pressEl || e.pointerType === 'mouse') return;
+        if (Math.abs(e.clientX - startX) > MOVE_PX || Math.abs(e.clientY - startY) > MOVE_PX) cancelPress();
+    }, true);
+    function release() {
+        cancelPress();
+        if (blockEl) { clearTimeout(clearBlockTimer); clearBlockTimer = setTimeout(function() { blockEl = null; }, 600); }
+    }
+    document.addEventListener('pointerup', release, true);
+    document.addEventListener('pointercancel', release, true);
+    document.addEventListener('click', function(e) {
+        if (blockEl && blockEl.contains(e.target)) {
+            e.preventDefault(); e.stopPropagation(); e.stopImmediatePropagation();
+            blockEl = null;
+        }
+    }, true);
+    document.addEventListener('contextmenu', function(e) { if (blockEl || pressEl) e.preventDefault(); }, true);
+    window.addEventListener('scroll', hideTip, true);
+    window.addEventListener('resize', hideTip);
+})();
+window.addEventListener('resize', function() { var pk = document.getElementById('bgPicker'); if (pk && pk.style.display === 'flex') renderBgPicker(); });   // 轉向或改變大小時，縮圖列高重算
+
 loadFavs();
 updateFavButton();
 initFontLevel();
@@ -4240,7 +4470,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261129';
+var APP_VERSION = 'v261129b';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
