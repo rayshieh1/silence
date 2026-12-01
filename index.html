@@ -4374,6 +4374,8 @@ function bgTabIconHtml(name) {
 }
 function bgGroupName(b) { return b.use === '隨機' ? '其他' : b.use; }
 function bgPad(n) { return (n < 10 ? '0' : '') + n; }
+// 圖庫上顯示的編號：組別代號＋組內序號（兩位數）。早 m（1～19）、日 d（21～39）、晚 n（41～59）、心 h（61～79）、其他 c（81～99）；例如 #22 → d02、#89 → c09。檔名與 backgroundImages 的 no 不變
+function bgLabel(no) { var base = Math.floor(no / 20) * 20; return 'mdnhc'.charAt(Math.floor(no / 20)) + bgPad(no - base); }
 function renderBgPicker() {
     var tabs = document.getElementById('bgpTabs'), grid = document.getElementById('bgpGrid');
     if (!tabs || !grid) return;
@@ -4392,11 +4394,11 @@ function renderBgPicker() {
         var tile = document.createElement('button');
         var isCur = !customBg && b.no === currentBackgroundNo;
         tile.type = 'button'; tile.className = 'bgp-tile' + (isCur ? ' cur' : '');
-        tile.setAttribute('aria-label', '背景圖 #' + b.no);
+        tile.setAttribute('aria-label', '背景圖 ' + bgLabel(b.no));
         var img = document.createElement('img');
         img.src = 'images/thumbs/' + bgPad(b.no) + '.jpg'; img.alt = ''; img.loading = 'lazy';
         tile.appendChild(img);
-        var no = document.createElement('span'); no.className = 'bgp-no'; no.textContent = '#' + b.no; tile.appendChild(no);
+        var no = document.createElement('span'); no.className = 'bgp-no'; no.textContent = bgLabel(b.no); tile.appendChild(no);
         if (isCur) { var cur = document.createElement('span'); cur.className = 'bgp-cur'; cur.textContent = '目前'; tile.appendChild(cur); curTile = tile; }
         tile.onclick = function() { chooseBackground(b.no); };
         grid.appendChild(tile);
@@ -4542,7 +4544,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261201b';
+var APP_VERSION = 'v261201c';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
