@@ -718,7 +718,10 @@
         .bgp-no { position: absolute; left: 4px; bottom: 2px; font-size: 10px; font-weight: bold; color: #ffffff; text-shadow: 0 0 3px #000, 0 0 3px #000; }
         .bgp-cur { position: absolute; right: 3px; top: 3px; background: #1b365d; color: #ffffff; font-size: 10px; line-height: 1.5; padding: 0 4px; border-radius: 4px; }
         .bgp-foot { padding: 4px 8px 8px; text-align: center; }
-        #btnBgGallery.open { background-color: #1b365d !important; }   /* 面板打開時，灰底變藍底（同按下的早安、日安、晚安鈕）、20 格全變白色 */
+        #btnBgGallery.open { background-color: #1b365d !important; }   /* 面板打開時，灰底變藍底（同按下的早安、日安、晚安鈕）、16 格全變白色 */
+        /* 圖示是 4×4 共 16 格：直拿時格子是直長的（gi-p），橫拿時整個轉成橫長的（gi-l），跟著手機方向即時切換 */
+        #btnBgGallery .gi-l { display: none; }
+        @media (orientation: landscape) { #btnBgGallery .gi-p { display: none; } #btnBgGallery .gi-l { display: inline; } }
         #btnBgGallery.open rect { fill: #ffffff; }
         .bgp-random { border: none; border-radius: 6px; background: #eef1f5; color: #1b365d; font-size: 12.5px; font-weight: bold; padding: 7px 16px; cursor: pointer; }
 
@@ -869,26 +872,42 @@
             <!-- 🌸 圖庫鈕：打開選背景圖面板（在相片鈕左邊） -->
             <button class="btn-greeting-option" id="btnBgGallery" type="button" onclick="openBgPicker()" title="選背景圖" aria-label="選背景圖">
                 <svg viewBox="0 0 100 100" aria-hidden="true">
-                    <rect x="25.0" y="6.0" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
-                    <rect x="38.1" y="6.0" width="10.6" height="15.6" rx="2" fill="#a9bcd6"></rect>
-                    <rect x="51.2" y="6.0" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
-                    <rect x="64.4" y="6.0" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
-                    <rect x="25.0" y="24.1" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
-                    <rect x="38.1" y="24.1" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
-                    <rect x="51.2" y="24.1" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
-                    <rect x="64.4" y="24.1" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
-                    <rect x="25.0" y="42.2" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
-                    <rect x="38.1" y="42.2" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
-                    <rect x="51.2" y="42.2" width="10.6" height="15.6" rx="2" fill="#7a94b8"></rect>
-                    <rect x="64.4" y="42.2" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
-                    <rect x="25.0" y="60.3" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
-                    <rect x="38.1" y="60.3" width="10.6" height="15.6" rx="2" fill="#a9bcd6"></rect>
-                    <rect x="51.2" y="60.3" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
-                    <rect x="64.4" y="60.3" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
-                    <rect x="25.0" y="78.4" width="10.6" height="15.6" rx="2" fill="#7a94b8"></rect>
-                    <rect x="38.1" y="78.4" width="10.6" height="15.6" rx="2" fill="#4a6b9a"></rect>
-                    <rect x="51.2" y="78.4" width="10.6" height="15.6" rx="2" fill="#2f4f7f"></rect>
-                    <rect x="64.4" y="78.4" width="10.6" height="15.6" rx="2" fill="#1b365d"></rect>
+                    <g class="gi-p">
+                        <rect x="13.4" y="4.4" width="16.5" height="21" rx="2" fill="#1b365d"></rect>
+                        <rect x="32.3" y="4.4" width="16.5" height="21" rx="2" fill="#7a94b8"></rect>
+                        <rect x="51.2" y="4.4" width="16.5" height="21" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="70.1" y="4.4" width="16.5" height="21" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="13.4" y="27.8" width="16.5" height="21" rx="2" fill="#4a6b9a"></rect>
+                        <rect x="32.3" y="27.8" width="16.5" height="21" rx="2" fill="#1b365d"></rect>
+                        <rect x="51.2" y="27.8" width="16.5" height="21" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="70.1" y="27.8" width="16.5" height="21" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="13.4" y="51.2" width="16.5" height="21" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="32.3" y="51.2" width="16.5" height="21" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="51.2" y="51.2" width="16.5" height="21" rx="2" fill="#4a6b9a"></rect>
+                        <rect x="70.1" y="51.2" width="16.5" height="21" rx="2" fill="#7a94b8"></rect>
+                        <rect x="13.4" y="74.6" width="16.5" height="21" rx="2" fill="#7a94b8"></rect>
+                        <rect x="32.3" y="74.6" width="16.5" height="21" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="51.2" y="74.6" width="16.5" height="21" rx="2" fill="#1b365d"></rect>
+                        <rect x="70.1" y="74.6" width="16.5" height="21" rx="2" fill="#4a6b9a"></rect>
+                    </g>
+                    <g class="gi-l">
+                        <rect x="4.4" y="13.4" width="21" height="16.5" rx="2" fill="#1b365d"></rect>
+                        <rect x="27.8" y="13.4" width="21" height="16.5" rx="2" fill="#7a94b8"></rect>
+                        <rect x="51.2" y="13.4" width="21" height="16.5" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="74.6" y="13.4" width="21" height="16.5" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="4.4" y="32.3" width="21" height="16.5" rx="2" fill="#4a6b9a"></rect>
+                        <rect x="27.8" y="32.3" width="21" height="16.5" rx="2" fill="#1b365d"></rect>
+                        <rect x="51.2" y="32.3" width="21" height="16.5" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="74.6" y="32.3" width="21" height="16.5" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="4.4" y="51.2" width="21" height="16.5" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="27.8" y="51.2" width="21" height="16.5" rx="2" fill="#2f4f7f"></rect>
+                        <rect x="51.2" y="51.2" width="21" height="16.5" rx="2" fill="#4a6b9a"></rect>
+                        <rect x="74.6" y="51.2" width="21" height="16.5" rx="2" fill="#7a94b8"></rect>
+                        <rect x="4.4" y="70.1" width="21" height="16.5" rx="2" fill="#7a94b8"></rect>
+                        <rect x="27.8" y="70.1" width="21" height="16.5" rx="2" fill="#a9bcd6"></rect>
+                        <rect x="51.2" y="70.1" width="21" height="16.5" rx="2" fill="#1b365d"></rect>
+                        <rect x="74.6" y="70.1" width="21" height="16.5" rx="2" fill="#4a6b9a"></rect>
+                    </g>
                 </svg>
             </button>
 
@@ -1021,10 +1040,10 @@ var daytimeGreetingsPool = [
 //    要新增圖片：把圖檔放進 images 資料夾，再在下面加一行，填上檔名和用途即可
 //    用途：「早安」＝按早安時；「晚安」＝按晚安時；「日安」＝按日安時；
 //          「心情」＝沒選早午晚安、金句和心情有關時；「隨機」＝沒選早午晚安、其他金句時
-//    編號分段：早安 1～19、日安 21～39、晚安 41～59、心情 61～79、其他（隨機）81～99；中間空號（目前 18、19、37～40…）之後補圖直接放進去
+//    編號分段：早安 1～20、日安 21～40、晚安 41～60、心情 61～80、其他（隨機）81～100；每組最多 20 張，中間空號之後補圖直接放進去
 //    裁切位置（選填）：focusY＝上下（0 最上、0.5 置中、1 最下）；focusX＝左右（0 最左、0.5 置中、1 最右）
 var backgroundImages = [
-    // —— 早（早安）：編號 1～19 ——
+    // —— 早（早安）：編號 1～20 ——
     { no: 1, url: "images/01.jpg", use: "早安", focusX: 0.8 },
     { no: 2, url: "images/02.jpg", use: "早安", focusY: 0.4 },
     { no: 3, url: "images/03.jpg", use: "早安", focusY: 0.4 },
@@ -1042,7 +1061,8 @@ var backgroundImages = [
     { no: 15, url: "images/15.jpg", use: "早安", focusY: 0.72 },
     { no: 16, url: "images/16.jpg", use: "早安" },
     { no: 17, url: "images/17.jpg", use: "早安", focusY: 0.72 },
-    // —— 日（日安）：編號 21～39 ——
+    { no: 18, url: "images/18.jpg", use: "早安", focusX: 0.74 },
+    // —— 日（日安）：編號 21～40 ——
     { no: 21, url: "images/21.jpg", use: "日安" },
     { no: 22, url: "images/22.jpg", use: "日安", focusY: 0.32 },
     { no: 23, url: "images/23.jpg", use: "日安", focusY: 0.33 },
@@ -1059,7 +1079,8 @@ var backgroundImages = [
     { no: 34, url: "images/34.jpg", use: "日安" },
     { no: 35, url: "images/35.jpg", use: "日安" },
     { no: 36, url: "images/36.jpg", use: "日安" },
-    // —— 晚（晚安）：編號 41～59 ——
+    { no: 37, url: "images/37.jpg", use: "日安" },
+    // —— 晚（晚安）：編號 41～60 ——
     { no: 41, url: "images/41.jpg", use: "晚安", focusY: 0.5 },
     { no: 42, url: "images/42.jpg", use: "晚安", focusY: 0.25 },
     { no: 43, url: "images/43.jpg", use: "晚安", focusY: 0.35 },
@@ -1077,7 +1098,10 @@ var backgroundImages = [
     { no: 55, url: "images/55.jpg", use: "晚安", focusY: 0.21 },
     { no: 56, url: "images/56.jpg", use: "晚安", focusY: 0.75 },
     { no: 57, url: "images/57.jpg", use: "晚安" },
-    // —— 心（心情）：編號 61～79 ——
+    { no: 58, url: "images/58.jpg", use: "晚安", focusX: 0.2 },
+    { no: 59, url: "images/59.jpg", use: "晚安", focusX: 0.1 },
+    { no: 60, url: "images/60.jpg", use: "晚安" },
+    // —— 心（心情）：編號 61～80 ——
     { no: 61, url: "images/61.jpg", use: "心情", focusY: 0.38 },
     { no: 62, url: "images/62.jpg", use: "心情" },
     { no: 63, url: "images/63.jpg", use: "心情", focusY: 0.7 },
@@ -1095,7 +1119,9 @@ var backgroundImages = [
     { no: 75, url: "images/75.jpg", use: "心情" },
     { no: 76, url: "images/76.jpg", use: "心情" },
     { no: 77, url: "images/77.jpg", use: "心情", focusY: 0.82 },
-    // —— 它（其他／隨機）：編號 81～99 ——
+    { no: 78, url: "images/78.jpg", use: "心情" },
+    { no: 79, url: "images/79.jpg", use: "心情", focusX: 0.05 },
+    // —— 它（其他／隨機）：編號 81～100 ——
     { no: 81, url: "images/81.jpg", use: "隨機" },
     { no: 82, url: "images/82.jpg", use: "隨機", focusY: 0.4 },
     { no: 83, url: "images/83.jpg", use: "隨機", focusX: 0.3 },
@@ -1111,7 +1137,10 @@ var backgroundImages = [
     { no: 93, url: "images/93.jpg", use: "隨機" },
     { no: 94, url: "images/94.jpg", use: "隨機" },
     { no: 95, url: "images/95.jpg", use: "隨機" },
-    { no: 96, url: "images/96.jpg", use: "隨機" }
+    { no: 96, url: "images/96.jpg", use: "隨機" },
+    { no: 97, url: "images/97.jpg", use: "隨機", focusX: 0.05 },
+    { no: 98, url: "images/98.jpg", use: "隨機" },
+    { no: 99, url: "images/99.jpg", use: "隨機" }
 ];
 
 // 🌸 沒選早午晚安時，金句（或輸入的文字）帶有這些心情相關的關鍵詞，就用「心情」圖，否則用「隨機」圖
@@ -4374,8 +4403,8 @@ function bgTabIconHtml(name) {
 }
 function bgGroupName(b) { return b.use === '隨機' ? '其他' : b.use; }
 function bgPad(n) { return (n < 10 ? '0' : '') + n; }
-// 圖庫上顯示的編號：組別代號＋組內序號（兩位數）。早 m（1～19）、日 d（21～39）、晚 n（41～59）、心 h（61～79）、其他 c（81～99）；例如 #22 → d02、#89 → c09。檔名與 backgroundImages 的 no 不變
-function bgLabel(no) { var base = Math.floor(no / 20) * 20; return 'mdnhc'.charAt(Math.floor(no / 20)) + bgPad(no - base); }
+// 圖庫上顯示的編號：組別代號＋組內序號（兩位數）。早 m（1～20）、日 d（21～40）、晚 n（41～60）、心 h（61～80）、其他 c（81～100）；每組最多 20 張；例如 #22 → d02、#89 → c09、#60 → n20。檔名與 backgroundImages 的 no 不變
+function bgLabel(no) { var g = Math.floor((no - 1) / 20); return 'mdnhc'.charAt(g) + bgPad(no - g * 20); }
 function renderBgPicker() {
     var tabs = document.getElementById('bgpTabs'), grid = document.getElementById('bgpGrid');
     if (!tabs || !grid) return;
@@ -4416,7 +4445,7 @@ function openBgPicker() {
     picker.style.height = Math.round(Math.min(window.innerHeight * 0.72, Math.max(h, 380))) + 'px';
     wrap.style.display = 'none';
     picker.style.display = 'flex';
-    var g = document.getElementById('btnBgGallery'); if (g) g.classList.add('open');   // 打開時圖庫鈕變藍底、20 格變白色
+    var g = document.getElementById('btnBgGallery'); if (g) g.classList.add('open');   // 打開時圖庫鈕變藍底、16 格變白色
     var cur = customBg ? null : backgroundImages.find(function(b) { return b.no === currentBackgroundNo; });
     bgPickerTab = cur ? bgGroupName(cur) : '全部';
     renderBgPicker();
@@ -4544,7 +4573,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261201c';
+var APP_VERSION = 'v261201e';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
