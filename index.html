@@ -374,7 +374,7 @@
 
         .btn-download-square { color: #333333; }
         .btn-download-square:hover { background-color: #d1d5db; }
-        .btn-download-square svg { width: 24px; height: 24px; stroke: #333333; fill: none; }
+        .btn-download-square svg { width: 24px; height: 24px; stroke: #333333; fill: none; }   /* 圖示：向下箭頭落進 U 形托盤（使用者指定的樣子，線寬 3.2、圓頭圓角） */
 
         /* 🌸 取消鈕灰底方塊規格完全同步，圖示保持鮮紅醒目 */
         .btn-close-square { 
@@ -705,7 +705,10 @@
         .bgp-head { display: flex; align-items: center; justify-content: space-between; padding: 6px 8px 2px 10px; color: #1b365d; font-size: 14px; }
         .bgp-close { border: none; background: #e5e7eb; color: #334155; border-radius: 6px; padding: 2px 9px; font-size: 14px; font-weight: bold; cursor: pointer; }
         .bgp-tabs { display: flex; gap: 4px; padding: 2px 8px 6px; }
-        .bgp-tab { flex: 1; min-width: 0; border: none; border-radius: 6px; padding: 6px 0; font-size: 12.5px; font-weight: bold; background: #eef1f5; color: #1b365d; cursor: pointer; white-space: nowrap; }
+        .bgp-tab { flex: 1; min-width: 0; border: none; border-radius: 6px; padding: 4px 0 3px; font-weight: bold; background: #eef1f5; color: #1b365d; cursor: pointer; white-space: nowrap; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; height: 50px; }
+        .bgp-tab .bgp-tab-ic { display: block; width: 24px; height: 24px; }
+        .bgp-tab .bgp-tab-ic svg { display: block; width: 100%; height: 100%; }
+        .bgp-tab .bgp-tab-tx { font-size: 11.5px; line-height: 1.1; }
         .bgp-tab.active { background: #1b365d; color: #ffffff; }
         .bgp-grid { flex: 1; min-height: 0; overflow-y: auto; -webkit-overflow-scrolling: touch; display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding: 0 8px 6px; align-content: start; }
         .bgp-tile { position: relative; display: block; width: 100%; padding: 0; border: none; border-radius: 6px; overflow: hidden; background: #e5e7eb; cursor: pointer; }
@@ -916,10 +919,10 @@
                 </svg>
             </button>
             <button class="btn-square-action btn-download-square" onclick="downloadCurrentMorningImage()" title="下載圖片">
-                <svg viewBox="0 0 24 24" stroke-width="3.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M12 2v13.5"></path>
-                    <polyline points="6 10 12 15.5 18 10"></polyline>
-                    <path d="M3 21.5h18" stroke-width="4.2"></path>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 1.6 V15.9"></path>
+                    <polyline points="6.2 10.1 12 15.9 17.7 10.1"></polyline>
+                    <path d="M2.7 15.3 V19.6 Q2.7 22.1 5.2 22.1 H18.6 Q21.1 22.1 21.1 19.6 V15.3"></path>
                 </svg>
             </button>
             <!-- 🌸 灰色正方形取消按鈕 -->
@@ -1018,58 +1021,97 @@ var daytimeGreetingsPool = [
 //    要新增圖片：把圖檔放進 images 資料夾，再在下面加一行，填上檔名和用途即可
 //    用途：「早安」＝按早安時；「晚安」＝按晚安時；「日安」＝按日安時；
 //          「心情」＝沒選早午晚安、金句和心情有關時；「隨機」＝沒選早午晚安、其他金句時
+//    編號分段：早安 1～19、日安 21～39、晚安 41～59、心情 61～79、其他（隨機）81～99；中間空號（目前 18、19、37～40…）之後補圖直接放進去
 //    裁切位置（選填）：focusY＝上下（0 最上、0.5 置中、1 最下）；focusX＝左右（0 最左、0.5 置中、1 最右）
 var backgroundImages = [
-    { no: 1, url: "images/01.jpg", use: "早安", focusY: 0.4 },
+    // —— 早（早安）：編號 1～19 ——
+    { no: 1, url: "images/01.jpg", use: "早安", focusX: 0.8 },
     { no: 2, url: "images/02.jpg", use: "早安", focusY: 0.4 },
-    { no: 3, url: "images/03.jpg", use: "早安", focusY: 0.42 },
-    { no: 4, url: "images/04.jpg", use: "早安", focusY: 0.4 },
-    { no: 5, url: "images/05.jpg", use: "早安", focusY: 0.33 },
-    { no: 6, url: "images/06.jpg", use: "早安", focusY: 0.72 },
-    { no: 7, url: "images/07.jpg", use: "早安", focusY: 0.4 },
-    { no: 8, url: "images/08.jpg", use: "早安", focusY: 0.4 },
+    { no: 3, url: "images/03.jpg", use: "早安", focusY: 0.4 },
+    { no: 4, url: "images/04.jpg", use: "早安", focusY: 0.52 },
+    { no: 5, url: "images/05.jpg", use: "早安", focusY: 0.4 },
+    { no: 6, url: "images/06.jpg", use: "早安", focusY: 0.4 },
+    { no: 7, url: "images/07.jpg", use: "早安", focusY: 0.33 },
+    { no: 8, url: "images/08.jpg", use: "早安", focusY: 0.42 },
     { no: 9, url: "images/09.jpg", use: "早安", focusY: 0.52 },
-    { no: 10, url: "images/10.jpg", use: "早安", focusY: 0.52 },
-    { no: 11, url: "images/11.jpg", use: "晚安", focusY: 0.25 },
-    { no: 12, url: "images/12.jpg", use: "晚安", focusY: 0.15 },
-    { no: 13, url: "images/13.jpg", use: "晚安", focusY: 0.44 },
-    { no: 14, url: "images/14.jpg", use: "晚安", focusY: 0.32 },
-    { no: 15, url: "images/15.jpg", use: "晚安", focusY: 0.14 },
-    { no: 16, url: "images/16.jpg", use: "晚安", focusY: 0.1 },
-    { no: 17, url: "images/17.jpg", use: "晚安", focusY: 0.75 },
-    { no: 18, url: "images/18.jpg", use: "晚安", focusY: 0.21 },
-    { no: 19, url: "images/19.jpg", use: "晚安", focusY: 0.35 },
-    { no: 20, url: "images/20.jpg", use: "晚安", focusY: 0.52 },
-    { no: 21, url: "images/21.jpg", use: "日安", focusY: 0.38 },
+    { no: 10, url: "images/10.jpg", use: "早安", focusY: 0.4 },
+    { no: 11, url: "images/11.jpg", use: "早安", focusY: 0.5 },
+    { no: 12, url: "images/12.jpg", use: "早安", focusY: 0.48 },
+    { no: 13, url: "images/13.jpg", use: "早安", focusY: 0.52 },
+    { no: 14, url: "images/14.jpg", use: "早安", focusY: 0.38 },
+    { no: 15, url: "images/15.jpg", use: "早安", focusY: 0.72 },
+    { no: 16, url: "images/16.jpg", use: "早安" },
+    { no: 17, url: "images/17.jpg", use: "早安", focusY: 0.72 },
+    // —— 日（日安）：編號 21～39 ——
+    { no: 21, url: "images/21.jpg", use: "日安" },
     { no: 22, url: "images/22.jpg", use: "日安", focusY: 0.32 },
-    { no: 23, url: "images/23.jpg", use: "日安", focusY: 0.48 },
-    { no: 24, url: "images/24.jpg", use: "日安", focusY: 0.33 },
-    { no: 25, url: "images/25.jpg", use: "日安", focusY: 0.57 },
-    { no: 26, url: "images/26.jpg", use: "日安", focusY: 0.53 },
+    { no: 23, url: "images/23.jpg", use: "日安", focusY: 0.33 },
+    { no: 24, url: "images/24.jpg", use: "日安" },
+    { no: 25, url: "images/25.jpg", use: "日安" },
+    { no: 26, url: "images/26.jpg", use: "日安", focusX: 0.6, focusY: 0.49 },
     { no: 27, url: "images/27.jpg", use: "日安", focusX: 0.55, focusY: 0.4 },
-    { no: 28, url: "images/28.jpg", use: "日安" },
-    { no: 29, url: "images/29.jpg", use: "日安" },
-    { no: 30, url: "images/30.jpg", use: "日安", focusX: 0.6, focusY: 0.49 },
-    { no: 31, url: "images/31.jpg", use: "心情", focusY: 0.38 },
-    { no: 32, url: "images/32.jpg", use: "心情", focusY: 0.57 },
-    { no: 33, url: "images/33.jpg", use: "心情", focusY: 0.5 },
-    { no: 34, url: "images/34.jpg", use: "心情", focusY: 0.42 },
-    { no: 35, url: "images/35.jpg", use: "心情", focusY: 0.47 },
-    { no: 36, url: "images/36.jpg", use: "心情", focusY: 0.2 },
-    { no: 37, url: "images/37.jpg", use: "心情", focusY: 0.45 },
-    { no: 38, url: "images/38.jpg", use: "心情", focusY: 0.72 },
-    { no: 39, url: "images/39.jpg", use: "心情", focusY: 0.82 },
-    { no: 40, url: "images/40.jpg", use: "心情", focusY: 0.7 },
-    { no: 41, url: "images/41.jpg", use: "隨機", focusY: 0.52 },
-    { no: 42, url: "images/42.jpg", use: "隨機", focusY: 0.41 },
-    { no: 43, url: "images/43.jpg", use: "隨機", focusY: 0.5 },
-    { no: 44, url: "images/44.jpg", use: "隨機", focusY: 0.5 },
-    { no: 45, url: "images/45.jpg", use: "隨機", focusY: 0.5 },
-    { no: 46, url: "images/46.jpg", use: "隨機", focusY: 0.5 },
-    { no: 47, url: "images/47.jpg", use: "隨機", focusX: 0.6, focusY: 0.30 },
-    { no: 48, url: "images/48.jpg", use: "隨機", focusX: 0.44 },
-    { no: 49, url: "images/49.jpg", use: "隨機", focusX: 0.52 },
-    { no: 50, url: "images/50.jpg", use: "隨機", focusY: 0.4 }
+    { no: 28, url: "images/28.jpg", use: "日安", focusX: 0.6, focusY: 0.30 },
+    { no: 29, url: "images/29.jpg", use: "日安", focusY: 0.57 },
+    { no: 30, url: "images/30.jpg", use: "日安", focusY: 0.53 },
+    { no: 31, url: "images/31.jpg", use: "日安" },
+    { no: 32, url: "images/32.jpg", use: "日安" },
+    { no: 33, url: "images/33.jpg", use: "日安", focusY: 0.72 },
+    { no: 34, url: "images/34.jpg", use: "日安" },
+    { no: 35, url: "images/35.jpg", use: "日安" },
+    { no: 36, url: "images/36.jpg", use: "日安" },
+    // —— 晚（晚安）：編號 41～59 ——
+    { no: 41, url: "images/41.jpg", use: "晚安", focusY: 0.5 },
+    { no: 42, url: "images/42.jpg", use: "晚安", focusY: 0.25 },
+    { no: 43, url: "images/43.jpg", use: "晚安", focusY: 0.35 },
+    { no: 44, url: "images/44.jpg", use: "晚安", focusY: 0.32 },
+    { no: 45, url: "images/45.jpg", use: "晚安", focusY: 0.1 },
+    { no: 46, url: "images/46.jpg", use: "晚安", focusY: 0.52 },
+    { no: 47, url: "images/47.jpg", use: "晚安" },
+    { no: 48, url: "images/48.jpg", use: "晚安", focusY: 0.14 },
+    { no: 49, url: "images/49.jpg", use: "晚安" },
+    { no: 50, url: "images/50.jpg", use: "晚安", focusY: 0.15 },
+    { no: 51, url: "images/51.jpg", use: "晚安", focusY: 0.57 },
+    { no: 52, url: "images/52.jpg", use: "晚安" },
+    { no: 53, url: "images/53.jpg", use: "晚安", focusY: 0.44 },
+    { no: 54, url: "images/54.jpg", use: "晚安" },
+    { no: 55, url: "images/55.jpg", use: "晚安", focusY: 0.21 },
+    { no: 56, url: "images/56.jpg", use: "晚安", focusY: 0.75 },
+    { no: 57, url: "images/57.jpg", use: "晚安" },
+    // —— 心（心情）：編號 61～79 ——
+    { no: 61, url: "images/61.jpg", use: "心情", focusY: 0.38 },
+    { no: 62, url: "images/62.jpg", use: "心情" },
+    { no: 63, url: "images/63.jpg", use: "心情", focusY: 0.7 },
+    { no: 64, url: "images/64.jpg", use: "心情", focusY: 0.2 },
+    { no: 65, url: "images/65.jpg", use: "心情" },
+    { no: 66, url: "images/66.jpg", use: "心情", focusY: 0.41 },
+    { no: 67, url: "images/67.jpg", use: "心情", focusY: 0.47 },
+    { no: 68, url: "images/68.jpg", use: "心情", focusY: 0.42 },
+    { no: 69, url: "images/69.jpg", use: "心情", focusY: 0.5 },
+    { no: 70, url: "images/70.jpg", use: "心情", focusY: 0.45 },
+    { no: 71, url: "images/71.jpg", use: "心情" },
+    { no: 72, url: "images/72.jpg", use: "心情", focusX: 0.52 },
+    { no: 73, url: "images/73.jpg", use: "心情", focusX: 0.44 },
+    { no: 74, url: "images/74.jpg", use: "心情" },
+    { no: 75, url: "images/75.jpg", use: "心情" },
+    { no: 76, url: "images/76.jpg", use: "心情" },
+    { no: 77, url: "images/77.jpg", use: "心情", focusY: 0.82 },
+    // —— 它（其他／隨機）：編號 81～99 ——
+    { no: 81, url: "images/81.jpg", use: "隨機" },
+    { no: 82, url: "images/82.jpg", use: "隨機", focusY: 0.4 },
+    { no: 83, url: "images/83.jpg", use: "隨機", focusX: 0.3 },
+    { no: 84, url: "images/84.jpg", use: "隨機" },
+    { no: 85, url: "images/85.jpg", use: "隨機" },
+    { no: 86, url: "images/86.jpg", use: "隨機", focusX: 0.1 },
+    { no: 87, url: "images/87.jpg", use: "隨機" },
+    { no: 88, url: "images/88.jpg", use: "隨機", focusX: 0.2 },
+    { no: 89, url: "images/89.jpg", use: "隨機", focusX: 0.05 },
+    { no: 90, url: "images/90.jpg", use: "隨機" },
+    { no: 91, url: "images/91.jpg", use: "隨機", focusY: 0.5 },
+    { no: 92, url: "images/92.jpg", use: "隨機" },
+    { no: 93, url: "images/93.jpg", use: "隨機" },
+    { no: 94, url: "images/94.jpg", use: "隨機" },
+    { no: 95, url: "images/95.jpg", use: "隨機" },
+    { no: 96, url: "images/96.jpg", use: "隨機" }
 ];
 
 // 🌸 沒選早午晚安時，金句（或輸入的文字）帶有這些心情相關的關鍵詞，就用「心情」圖，否則用「隨機」圖
@@ -2213,6 +2255,24 @@ function generateAiAphorism() {
     aiCard.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
 }
 
+// ===== 🌸 平均出圖：同一組裡「用得最少」的先出（次數記在這支手機 localStorage 的 jsBgSeen，只存編號與次數；被擋就只在這次開啟期間平均）=====
+var bgSeenCounts = null;
+function loadBgSeen() {
+    if (bgSeenCounts) return bgSeenCounts;
+    bgSeenCounts = {};
+    try { var s = JSON.parse(localStorage.getItem('jsBgSeen') || '{}'); if (s && typeof s === 'object') bgSeenCounts = s; } catch (e) {}
+    return bgSeenCounts;
+}
+function pickBackgroundEven(pool) {
+    var c = loadBgSeen(), min = Infinity;
+    pool.forEach(function(b) { var n = c[b.no] | 0; if (n < min) min = n; });
+    var least = pool.filter(function(b) { return (c[b.no] | 0) === min; });
+    var pick = least[Math.floor(Math.random() * least.length)];
+    c[pick.no] = (c[pick.no] | 0) + 1;
+    try { localStorage.setItem('jsBgSeen', JSON.stringify(c)); } catch (e) {}
+    return pick;
+}
+
 function drawLandscapeBackground(ctx, width, height, callback) {
     if (customBg) { drawCustomBackground(ctx, width, height, callback); return; }
     var seqAtCall = renderSeq;
@@ -2251,7 +2311,7 @@ function drawLandscapeBackground(ctx, width, height, callback) {
             if (rest.length) pool = rest;
         }
         excludeBackgroundNo = null;
-        chosenBg = pool[Math.floor(Math.random() * pool.length)];
+        chosenBg = pickBackgroundEven(pool);
     }
     var randomImgUrl = chosenBg.url;
     currentBackgroundNo = chosenBg.no;
@@ -4299,8 +4359,19 @@ function showFavorites() {
 // 選過的背景圖固定到關掉問候圖頁為止（按早安／日安／晚安、橫幅／直式都不換）；「隨機換一張」回到隨機；選了自己的照片時，點縮圖會把照片換掉
 var pinnedBackgroundNo = null;       // 在圖庫選的背景圖編號
 var excludeBackgroundNo = null;      // 「隨機換一張」時，這次不要再抽到目前這張
-var BG_TABS = ['全部', '早安', '晚安', '日安', '心情', '其他'];
+var BG_TABS = ['全部', '早安', '日安', '晚安', '心情', '其他'];   // 分頁：圖示＋兩字；早／日／晚用和最下列同一組圖示
 var bgPickerTab = '全部';
+var BG_TAB_ICONS = {
+    '全部': '<svg viewBox="0 0 100 100"><g stroke="#64748b" stroke-width="5" stroke-linejoin="round"><rect x="26" y="8" width="62" height="62" rx="9" fill="#e2e8f0"/><rect x="12" y="24" width="62" height="62" rx="9" fill="#fff"/></g><path d="M20 78 L38 56 L50 68 L58 60 L68 78 Z" fill="#82C341"/></svg>',
+    '心情': '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="#FBBF24" stroke="#D97706" stroke-width="4"/><circle cx="36" cy="42" r="5.5" fill="#7c2d12"/><circle cx="64" cy="42" r="5.5" fill="#7c2d12"/><path d="M30 60 C38 78 62 78 70 60" fill="none" stroke="#7c2d12" stroke-width="5" stroke-linecap="round"/></svg>',
+    '其他': '<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="42" fill="#fff"/><g fill="none" stroke="#2563EB" stroke-width="6"><circle cx="50" cy="50" r="40"/><ellipse cx="50" cy="50" rx="17" ry="40"/><path d="M10 50 H90 M16 29 H84 M16 71 H84" stroke-width="5"/></g></svg>'
+};
+var BG_TAB_BTN = { '早安': 'btnGreetMorning', '日安': 'btnGreetAfternoon', '晚安': 'btnGreetNight' };
+function bgTabIconHtml(name) {
+    if (BG_TAB_ICONS[name]) return BG_TAB_ICONS[name];
+    var b = document.getElementById(BG_TAB_BTN[name] || ''), s = b && b.querySelector('svg');
+    return s ? s.outerHTML : '';
+}
 function bgGroupName(b) { return b.use === '隨機' ? '其他' : b.use; }
 function bgPad(n) { return (n < 10 ? '0' : '') + n; }
 function renderBgPicker() {
@@ -4309,7 +4380,8 @@ function renderBgPicker() {
     tabs.innerHTML = '';
     BG_TABS.forEach(function(name) {
         var t = document.createElement('button');
-        t.type = 'button'; t.className = 'bgp-tab' + (name === bgPickerTab ? ' active' : ''); t.textContent = name;
+        t.type = 'button'; t.className = 'bgp-tab' + (name === bgPickerTab ? ' active' : '');
+        t.innerHTML = '<span class="bgp-tab-ic">' + bgTabIconHtml(name) + '</span><span class="bgp-tab-tx">' + name + '</span>';
         t.onclick = function() { bgPickerTab = name; renderBgPicker(); };
         tabs.appendChild(t);
     });
@@ -4470,7 +4542,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261129b';
+var APP_VERSION = 'v261201b';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
