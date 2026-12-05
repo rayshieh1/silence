@@ -731,9 +731,11 @@
         .bgp-cur { position: absolute; right: 3px; top: 3px; background: #1b365d; color: #ffffff; font-size: 10px; line-height: 1.5; padding: 0 4px; border-radius: 4px; }
         .bgp-foot { padding: 4px 8px 8px; text-align: center; }
         #btnBgGallery.open { background-color: #1b365d !important; }   /* 面板打開時，灰底變藍底（同按下的早安、日安、晚安鈕）、16 格全變白色 */
-        /* 圖示是 4×4 共 16 格：直拿時格子是直長的（gi-p），橫拿時整個轉成橫長的（gi-l），跟著手機方向即時切換 */
+        /* 圖示是 4×4 共 16 格：目前是「直式」時格子是直長的（gi-p），是「橫幅」時整個轉成橫長的（gi-l）；
+           跟著最下列「直式／橫幅」鈕（updateAspectBtn() 加／拿掉 .mode-l），不管手機或電腦、也不看手機方向 */
         #btnBgGallery .gi-l { display: none; }
-        @media (orientation: landscape) { #btnBgGallery .gi-p { display: none; } #btnBgGallery .gi-l { display: inline; } }
+        #btnBgGallery.mode-l .gi-p { display: none; }
+        #btnBgGallery.mode-l .gi-l { display: inline; }
         #btnBgGallery.open rect { fill: #ffffff; }
         /* 橫拿時：縮圖改成橫長（16:9，取該圖橫幅的裁切）、一排 5 張；直拿維持直長 4 張 */
         @media (orientation: landscape) {
@@ -2888,6 +2890,8 @@ function updateAspectBtn() {
     var isP = (currentAspectMode === 'portrait');
     el.classList.toggle('is-portrait', isP);          // 目前是直式：左邊深藍、右邊深灰
     el.classList.toggle('is-landscape', !isP);        // 目前是橫幅：右邊深藍、左邊深灰
+    var gal = document.getElementById('btnBgGallery');
+    if (gal) gal.classList.toggle('mode-l', !isP);    // 圖庫鈕的方格：直式＝直的、橫幅＝橫的
     var hp = el.querySelector('.ta-hit-p'), hl = el.querySelector('.ta-hit-l');
     if (hp) hp.setAttribute('aria-pressed', isP ? 'true' : 'false');
     if (hl) hl.setAttribute('aria-pressed', isP ? 'false' : 'true');
@@ -4618,7 +4622,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261204';
+var APP_VERSION = 'v261205';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
