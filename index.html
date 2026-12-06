@@ -3226,6 +3226,12 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                 if (!useEnglishGreeting && currentAspectMode !== 'landscape') renderGreetingStr = renderGreetingStr.replace(/\s+/g, '');
             }
 
+            // 🌸 日安的四字祝福（順心如意、步步高升…）有金句時是金句字級的 0.9 倍；兩字的「日安」與早安、晚安仍是 1.25 倍
+            if (!festNow && !useEnglishGreeting && lines.length > 0 && currentSelectedGreeting === '日安' &&
+                Array.from(renderGreetingStr.replace(/~/g, '')).length >= 4) {
+                greetingFontSize = Math.max(22, Math.floor(finalFontSize * 0.9));
+            }
+
             ctx.font = 'bold ' + greetingFontSize + 'px ' + fontKai;
             ctx.fillStyle = '#ffffff';
 
@@ -3451,12 +3457,12 @@ function shareTextToLine() {
     // 🌸 文字後面附上網址：JS 語錄附該句的連結；自創語和自己輸入的文字附首頁連結
     var shareMessage;
     if (currentSelectedCardId === '9999') {
-        shareMessage = "開示金句：" + bodyText + "\n" + buildHomeUrl();          // 自創金句
+        shareMessage = "開示金句:" + bodyText + "\n" + buildHomeUrl();          // 自創金句
     } else if (currentSelectedCardId === 'custom_input') {
         shareMessage = bodyText + "\n" + buildHomeUrl();                        // 自己輸入的文字
     } else {
         var quoteNum = parseInt(currentSelectedCardId, 10);
-        shareMessage = "JS 語錄：" + bodyText + "\n" + (quoteNum > 0 ? buildQuoteUrl(quoteNum) : buildHomeUrl());   // JS 語錄原句
+        shareMessage = "JS 金句:" + bodyText + "\n" + (quoteNum > 0 ? buildQuoteUrl(quoteNum) : buildHomeUrl());   // JS 語錄原句
     }
 
     var lineUrl = "https://line.me/R/msg/text/?" + encodeURIComponent(shareMessage);
@@ -4251,7 +4257,7 @@ function buildHomeUrl() {
 
 // 🌸 複製自創結緣語
 function copyAiAphorismToClipboard(text, btn) {
-    var copyText = '開示金句：' + text + '\n' + buildHomeUrl();
+    var copyText = '開示金句:' + text + '\n' + buildHomeUrl();
     var done = function() {
         showToast(QUOTE_COPIED_MESSAGE, 4000);
         if (btn) showCopyTooltip(btn);
@@ -4266,7 +4272,7 @@ function copyAiAphorismToClipboard(text, btn) {
 // 🌸 複製金句文字與分享網址
 function copyQuoteToClipboard(num, btn) {
     var found = aphorismsData.find(function(item) { return item.origId === num; });
-    var copyText = (found ? 'JS 語句：' + found.content + '\n' : '') + buildQuoteUrl(num);
+    var copyText = (found ? 'JS 金句:' + found.content + '\n' : '') + buildQuoteUrl(num);
     var done = function() {
         showToast(QUOTE_COPIED_MESSAGE, 4000);
         if (btn && btn.classList && btn.classList.contains('btn-copy')) showCopyTooltip(btn);
@@ -4629,7 +4635,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261206b';
+var APP_VERSION = 'v261206d';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
