@@ -705,10 +705,13 @@
         #btnDate svg { color: #1b365d; }
         #btnDate.active svg { color: #ffffff; }
         .btn-close-square svg { width: 26px; height: 26px; display: block; }
-        @media (max-width: 429px) {
-            .modal-content { --bsz: min(36px, calc((min(500px, 100vw - 36px) - 18px) / 10)); }   /* 最下列 10 顆平分：列寬＝圖頁寬（最寬 500）－18px 間隙（9 個），最大 36px */
+        .modal-content { --rowW: min(500px, calc(100vw - 36px)); }
+        @media all {
+            /* 最下列 10 顆：總寬＝圖的寬度（--rowW 由 JS 依圖實際顯示寬度設定；還沒量到時用圖頁寬），10 顆平分、整列填滿（扣掉 9 個間隙 2px＝18px，沒有上限：橫式圖寬時按鈕等比例變大） */
+            .modal-content { --bsz: calc((var(--rowW) - 18px) / 10); }
+            .modal-actions { gap: 2px; height: var(--bsz); margin-top: -3px; }   /* 鈕列高度＝按鈕高度（不再多留上下空隙），再往上靠 3px：圖和鈕列的距離約 5px，直式、橫式一樣 */
             .modal-actions .btn-greeting-option, .modal-actions .btn-square-action, .modal-actions .btn-toggle-aspect, .custom-bg-panel .btn-square-action {
-                width: var(--bsz) !important; min-width: 0 !important; max-width: 36px !important;
+                width: var(--bsz) !important; min-width: 0 !important; max-width: none !important;
                 height: var(--bsz) !important; min-height: 0 !important; max-height: none !important;
                 aspect-ratio: 1 / 1; flex: 0 0 auto; padding: 0;
             }
@@ -4765,7 +4768,22 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261206e';
+// 🌸 最下列按鈕的總寬＝問候圖實際顯示的寬度（直式圖比較窄、橫式圖比較寬；圖大小改變時自動跟著量）
+(function () {
+    var ov = document.getElementById('morningImgOverlay');
+    if (!ov) return;
+    var mc = ov.closest('.modal-content'), act = mc && mc.querySelector('.modal-actions');
+    if (!act) return;
+    function sync() {
+        var w = Math.floor(ov.getBoundingClientRect().width);
+        if (w > 40) { act.style.width = w + 'px'; mc.style.setProperty('--rowW', w + 'px'); }
+    }
+    if (window.ResizeObserver) new ResizeObserver(sync).observe(ov);
+    window.addEventListener('resize', sync);
+    ov.addEventListener('load', sync);
+})();
+
+var APP_VERSION = 'v261206f';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
