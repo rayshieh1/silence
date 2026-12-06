@@ -701,10 +701,12 @@
             background: var(--primary-color); color: #ffffff; font-size: 15px; font-weight: bold; cursor: pointer;
         }
 
-        /* ===== 🌸 問候圖頁：最下列 9 顆（早安、日安、晚安、圖庫、相片、橫幅、LINE、下載、✕）；窄螢幕時 9 顆平分一列（最大 36px），橫幅鈕只留圖示 ===== */
+        /* ===== 🌸 問候圖頁：最下列 10 顆（日期、早安、日安、晚安、圖庫、相片、橫幅、LINE、下載、✕）；窄螢幕時 10 顆平分一列（最大 36px），橫幅鈕只留圖示 ===== */
+        #btnDate svg { color: #1b365d; }
+        #btnDate.active svg { color: #ffffff; }
         .btn-close-square svg { width: 26px; height: 26px; display: block; }
         @media (max-width: 429px) {
-            .modal-content { --bsz: min(36px, calc((min(500px, 100vw - 36px) - 16px) / 9)); }   /* 最下列 9 顆平分：列寬＝圖頁寬（最寬 500）－16px 間隙，最大 36px */
+            .modal-content { --bsz: min(36px, calc((min(500px, 100vw - 36px) - 18px) / 10)); }   /* 最下列 10 顆平分：列寬＝圖頁寬（最寬 500）－18px 間隙（9 個），最大 36px */
             .modal-actions .btn-greeting-option, .modal-actions .btn-square-action, .modal-actions .btn-toggle-aspect, .custom-bg-panel .btn-square-action {
                 width: var(--bsz) !important; min-width: 0 !important; max-width: 36px !important;
                 height: var(--bsz) !important; min-height: 0 !important; max-height: none !important;
@@ -858,6 +860,16 @@
             <button type="button" class="btn-square-action cbp-reset-sq" onclick="resetCustomBackgroundAdjust()" title="圖片重設" aria-label="圖片重設"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(24,0) scale(-1,1)"><path d="M23 4v6h-6"></path><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path></g></svg></button>
         </div>
         <div class="modal-actions">
+            <!-- 🌸 日期鈕（最左邊）：按下後，圖上在網址正上方加今天的日期（台灣時間）；預設關閉，不記住下次 -->
+            <button class="btn-greeting-option" id="btnDate" type="button" onclick="toggleDateOnImage()" title="加上日期" aria-label="加上日期" aria-pressed="false">
+                <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="5" width="26" height="24" rx="3.5"></rect><path d="M10 3v4.5M22 3v4.5"></path>
+                    <text id="dateIconMon" x="16" y="15.6" text-anchor="middle" font-size="8.2" font-weight="700" fill="currentColor" stroke="none" font-family="Arial, Helvetica, sans-serif">DEC</text>
+                    <path d="M3 18.2h26" stroke-width="1.8"></path>
+                    <text id="dateIconDay" x="16" y="27" text-anchor="middle" font-size="10.5" font-weight="700" fill="currentColor" stroke="none" font-family="Arial, Helvetica, sans-serif">06</text>
+                </svg>
+            </button>
+
             <button class="btn-greeting-option" id="btnGreetMorning" onclick="selectGreetingText('早安')" title="早安">
                 <svg viewBox="0 0 100 100">
                     <circle cx="68" cy="32" r="28" fill="#F8E38C"></circle>
@@ -1026,6 +1038,7 @@ var currentDisplayedCards = [];
 var recentTemplateIndices = [];
 var aiImageDownloadCounter = 0;
 var currentSelectedGreeting = "";
+var showDateOnImage = false;      // 日期鈕：圖上是否加日期（預設關閉；開新圖時重設）
 var currentModalText = "";
 var currentShareFile = null;
 var currentBackgroundNo = null;
@@ -2113,6 +2126,7 @@ function triggerMorningModalFromSelected() {
     currentAspectMode = 'portrait'; 
     currentSelectedGreeting = '';
     currentFestivalStep = 0;
+    showDateOnImage = false;
     openMorningModal(targetText, currentAspectMode, cardId);
 }
 
@@ -2880,6 +2894,31 @@ function selectGreetingText(greetingCategory) {
     openMorningModal(currentModalText, currentAspectMode, currentSelectedCardId);
 }
 
+// 🌸 日期鈕：台灣時間的今天；鈕上的圖示每次開圖頁時更新（月份英文縮寫＋日）
+var DATE_MONTHS = ['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'];
+var DATE_WEEKDAYS = ['日','一','二','三','四','五','六'];
+function dateOnImageText() {      // 例：2026/12/06 星期日
+    var t = taiwanToday();
+    var wd = new Date(Date.UTC(t.y, t.m, t.d)).getUTCDay();
+    return t.y + '/' + String(t.m + 1).padStart(2, '0') + '/' + String(t.d).padStart(2, '0') + ' 星期' + DATE_WEEKDAYS[wd];
+}
+function updateDateButtonUI() {
+    var btn = document.getElementById('btnDate');
+    if (!btn) return;
+    var t = taiwanToday();
+    var mon = document.getElementById('dateIconMon'), day = document.getElementById('dateIconDay');
+    if (mon) mon.textContent = DATE_MONTHS[t.m];
+    if (day) day.textContent = String(t.d).padStart(2, '0');
+    btn.classList.toggle('active', showDateOnImage);
+    btn.setAttribute('aria-pressed', showDateOnImage ? 'true' : 'false');
+}
+function toggleDateOnImage() {
+    closeBgPicker();
+    showDateOnImage = !showDateOnImage;
+    updateDateButtonUI();
+    openMorningModal(currentModalText, currentAspectMode, currentSelectedCardId);
+}
+
 function updateGreetingButtonsUI() {
     var btnM = document.getElementById('btnGreetMorning');
     var btnA = document.getElementById('btnGreetAfternoon');
@@ -2923,6 +2962,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
     currentAspectMode = aspectMode || 'portrait'; 
 
     updateGreetingButtonsUI();
+    updateDateButtonUI();
 
     updateAspectBtn();
 
@@ -2960,6 +3000,9 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
         ctx.shadowBlur = 18 * CANVAS_SCALE;
 
         var finalFontSize = 36; 
+        var quoteBottomY = 0;     // 橫式：金句最下緣的 y（畫日期時用來判斷要不要縮小）；沒有金句就是 0
+        var quoteRightX = 0;      // 直式卡片金句：最右邊一欄的字實際墨跡右緣 x（日期、網址右邊跟它切齊）；0 = 沒有，用預設 canvasW-14
+        var quoteCols = [];       // 直式：每一欄金句的 {x 中心, half 半寬, bottom 最下緣}（只有和日期左右重疊的欄才需要避開）
 
         if (lines.length > 0) {
             if (currentAspectMode === 'landscape') {
@@ -3015,6 +3058,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                     for (var i = 0; i < lines.length; i++) {
                         ctx.fillText(lines[i], canvasW / 2, startY + (i * lineHeight) + (lineHeight / 2));
                     }
+                    quoteBottomY = startY + totalBlockH;
                 } else {
                     ctx.textAlign = 'left';
                     ctx.textBaseline = 'top';
@@ -3044,11 +3088,12 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                     for (var i = 0; i < lines.length; i++) {
                         ctx.fillText(lines[i], startX, startY + (i * lineHeight));
                     }
+                    quoteBottomY = startY + totalBlockH;
                 }
             } else {
-                var topPadding = 60;                        
-                var bottomPadding = 60;                     
-                var availableH = canvasH - topPadding - bottomPadding;
+                // 🌸 直式卡片金句整體上移 36px（上緣 24px；問候字跟著一起上移），可排的高度仍以上下各 60px 計算；自己輸入的文字維持原位
+                var topPadding = (cardId === 'custom_input') ? 60 : 24;
+                var availableH = canvasH - 120;
 
                 var maxCharCountInLines = 0;
                 for (var k = 0; k < lines.length; k++) {
@@ -3065,6 +3110,29 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
 
                 if (aphorismText.indexOf("面對紛雜的氣氛") !== -1) {
                     unifiedFontSize = Math.floor(unifiedFontSize * 0.72);
+                }
+
+                // 🌸 直式金句（卡片與自創語）：右下角要留位置給「日期＋網址」（日期 14px、網址 16px，上下疊在一起）。
+                //    右邊幾欄的最後一個字若會排到日期上方（最下緣超過 canvasH-50），金句字級就縮小到放得下為止（不管有沒有開日期都一樣，按日期鈕時金句不會跳動）
+                if (cardId !== 'custom_input') {
+                    var dcColSpacing = (lines.length > 1) ? Math.floor(((canvasW * (2 / 3)) - 50) / (lines.length - 1)) : ((canvasW * (2 / 3)) - 50);
+                    if (dcColSpacing > 85) dcColSpacing = 85;
+                    var dcLimit = canvasH - 50, dcX1 = canvasW - 14 - 125, dcX2 = canvasW - 14;
+                    var dcNeed = function(fsz) {
+                        ctx.font = 'bold ' + fsz + 'px ' + fontKai;
+                        ctx.textBaseline = 'top';
+                        var nb = 0;
+                        for (var di = 0; di < lines.length; di++) {
+                            var dx = canvasW - 50 - di * dcColSpacing;
+                            if (lines[di].length > 0 && dx + fsz / 2 > dcX1 && dx - fsz / 2 < dcX2) {
+                                var lastCh = lines[di].charAt(lines[di].length - 1);
+                                var dm = ctx.measureText(lastCh);
+                                nb = Math.max(nb, topPadding + (lines[di].length - 1) * fsz * 1.08 + ((dm && dm.actualBoundingBoxDescent) ? dm.actualBoundingBoxDescent : fsz * 0.9));
+                            }
+                        }
+                        return nb;
+                    };
+                    while (unifiedFontSize > minPortraitFont && dcNeed(unifiedFontSize) > dcLimit) unifiedFontSize--;
                 }
 
                 finalFontSize = unifiedFontSize;
@@ -3102,6 +3170,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                         ctx.fillText(lines[rIdx], 0, 0);
                         ctx.restore();
                     }
+                    for (var qc = 0; qc < rLineCount; qc++) quoteCols.push({ x: rStartX - qc * rColWidth, half: unifiedFontSize * 0.7, bottom: canvasH / 2 + (maxLineWidth100 * unifiedFontSize / 100) / 2 });
                 } else if (cardId === 'custom_input') {
                     ctx.textAlign = 'center';
                     ctx.textBaseline = 'middle';
@@ -3126,6 +3195,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                             var currentY = startY + (charIdx * unifiedFontSize * 1.08);
                             ctx.fillText(lineChars[charIdx], currentX, currentY);
                         }
+                        quoteCols.push({ x: currentX, half: unifiedFontSize / 2, bottom: startY + (charCount - 1) * unifiedFontSize * 1.08 + unifiedFontSize });
                     }
                 } else {
                     var rightStart = 50;                       
@@ -3150,7 +3220,13 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                             var currentY = topPadding + (charIdx * unifiedFontSize * 1.08);
 
                             ctx.fillText(singleChar, currentX, currentY);
+                            if (lineIdx === 0) {
+                                var rm = ctx.measureText(singleChar);
+                                if (rm && rm.actualBoundingBoxRight) quoteRightX = Math.max(quoteRightX, currentX + rm.actualBoundingBoxRight);
+                            }
                         }
+                        var lastInk = ctx.measureText(lineText.charAt(charCount - 1));      // 最後一個字實際墨跡的下緣（句號、逗號比整格矮）
+                        quoteCols.push({ x: currentX, half: unifiedFontSize / 2, bottom: topPadding + (charCount - 1) * unifiedFontSize * 1.08 + ((lastInk && lastInk.actualBoundingBoxDescent) ? lastInk.actualBoundingBoxDescent : unifiedFontSize * 0.9) });
                     }
                 }
             }
@@ -3298,20 +3374,74 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
             }
         }
         
-        // 🌸 網址浮水印：小字、半透明；橫式放左下角，直式放右下角（避開「靜思語錄」字樣）
+        // 🌸 網址浮水印＋日期：小字、半透明；橫式放左下角，直式放右下角（避開「靜思語錄」字樣）
         //    用自己的照片當背景時，圖上不放我的網址（「靜思語錄」出處字樣仍保留）
+        //    開了日期鈕：日期在網址正上方，日期 14px；網址放大到和日期差不多寬（最大 16px）；金句很滿放不下就把日期（連帶網址）一號一號縮小，最小 11px
+        var dateStr = showDateOnImage ? dateOnImageText() : '';
+        // 橫式開了日期：這兩行（日期＋網址）的下緣和右邊「靜思語錄」同高（離底 35px）；直式、沒開日期時網址離底 10px（原本的位置）
+        var wmBottom = (dateStr && currentAspectMode === 'landscape') ? (canvasH - 35) : (canvasH - 10);
+        var urlFs = 11;
+        var dateFs = 14;
+        var wmRight = (quoteRightX > 0) ? Math.min(canvasW - 10, Math.round(quoteRightX)) : canvasW - 14;   // 直式：日期、網址的右緣（切齊最右欄金句的右緣）
+        var dateAtLeft = false;      // 直式：右下角的金句欄太長、日期縮到最小還是放不下時，日期改放左下角（網址不動）
+        var dateFont = function(sz) { return '600 ' + sz + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif'; };
+        var urlFont = function(sz) { return '600 ' + sz + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif'; };
+        if (dateStr) {
+            ctx.font = urlFont(100);
+            var urlW100 = ctx.measureText(WATERMARK_TEXT).width || 600;
+            var sizes = [14, 13, 12, 11];
+            // 擋在日期上方的金句最下緣：橫式看整個金句，直式只看左右範圍和日期重疊的欄（含左邊直排的「靜思語錄」）
+            var needBottomFor = function(x1, x2) {
+                if (currentAspectMode === 'landscape') return quoteBottomY;
+                var nb = 0;
+                for (var qi = 0; qi < quoteCols.length; qi++) {
+                    var qcol = quoteCols[qi];
+                    if (qcol.x + qcol.half > x1 && qcol.x - qcol.half < x2) nb = Math.max(nb, qcol.bottom);
+                }
+                if (isSingleAphorism && currentAspectMode !== 'landscape' && 45 + 0.6 * tagFontSize > x1 && 45 - 0.6 * tagFontSize < x2) nb = Math.max(nb, canvasH - 50);
+                return nb;
+            };
+            var fitted = false;
+            for (var si = 0; si < sizes.length && !fitted; si++) {
+                dateFs = sizes[si];
+                ctx.font = dateFont(dateFs);
+                var dW = ctx.measureText(dateStr).width;
+                urlFs = Math.max(11, Math.min(16, Math.floor(dW * 100 / urlW100)));
+                var dateTopY = wmBottom - urlFs - 4 - dateFs;            // 日期最上緣
+                var needBottom = needBottomFor(wmRight - dW, wmRight);
+                if (currentAspectMode === 'landscape') needBottom = quoteBottomY;
+                if (needBottom <= 0 || dateTopY >= needBottom + 6) fitted = true;
+            }
+            if (!fitted && currentAspectMode !== 'landscape') {
+                // 右下放不下：日期改左下角（和網址同一條底線），網址維持 11px 在右下
+                dateAtLeft = true; urlFs = 11;
+                for (var sj = 0; sj < sizes.length; sj++) {
+                    dateFs = sizes[sj];
+                    ctx.font = dateFont(dateFs);
+                    var dW2 = ctx.measureText(dateStr).width;
+                    var nb2 = needBottomFor(14, 14 + dW2);
+                    if (nb2 <= 0 || (wmBottom - dateFs) >= nb2 + 6) break;
+                }
+            }
+        }
+        ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
+        ctx.shadowBlur = 3 * CANVAS_SCALE;
+        ctx.textBaseline = 'bottom';
+        ctx.textAlign = (currentAspectMode === 'landscape') ? 'left' : 'right';
+        var wmX = (currentAspectMode === 'landscape') ? 16 : wmRight;
         if (!customBg) {
-            ctx.font = '600 11px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif';
+            ctx.font = urlFont(urlFs);
             ctx.fillStyle = 'rgba(255, 255, 255, 0.75)';
-            ctx.shadowColor = 'rgba(0, 0, 0, 0.6)';
-            ctx.shadowBlur = 3 * CANVAS_SCALE;
-            ctx.textBaseline = 'bottom';
-            if (currentAspectMode === 'landscape') {
+            ctx.fillText(WATERMARK_TEXT, wmX, wmBottom);
+        }
+        if (dateStr) {
+            ctx.font = dateFont(dateFs);
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
+            if (dateAtLeft) {
                 ctx.textAlign = 'left';
-                ctx.fillText(WATERMARK_TEXT, 16, canvasH - 10);
+                ctx.fillText(dateStr, 14, wmBottom);
             } else {
-                ctx.textAlign = 'right';
-                ctx.fillText(WATERMARK_TEXT, canvasW - 14, canvasH - 10);
+                ctx.fillText(dateStr, wmX, wmBottom - urlFs - 4);
             }
         }
 
@@ -4635,7 +4765,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261206d';
+var APP_VERSION = 'v261206e';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
