@@ -4,6 +4,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>JS語錄產生器</title>
+    <!-- 🌸 分享預覽（LINE 等貼網址時的卡片）：標題與說明由這裡指定，否則 LINE 會自己抓網頁最前面的文字（變成「目前在 LINE 內開啟…」）。
+         不放 og:image：LINE 會繼續用頭像小圖（apple-touch-icon），卡片維持窄的；要改文字只改下面三處 content。 -->
+    <meta name="description" content="輸入心境得到智慧指引">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="JS語錄產生器">
+    <meta property="og:description" content="輸入心境得到智慧指引">
     <!-- 🌸 網址列自動補上 ?openExternalBrowser=1（不重新載入、保留 #編號），方便直接複製分享 -->
     <script>
     (function () {
@@ -3215,6 +3221,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
             var festNow = currentFestivalGreeting();
             if (festNow) {
                 renderGreetingStr = useEnglishGreeting ? festNow.en : festNow.zh;
+                if (lines.length > 0) greetingFontSize = Math.max(22, Math.floor(finalFontSize * 0.9));   // 有金句時節日字是金句的 0.9 倍（早安等仍是 1.25 倍）
                 greetingFontSize = fitFestivalGreetingSize(ctx, renderGreetingStr, greetingFontSize, useEnglishGreeting, lines.length === 0, isSingleAphorism, finalFontSize, canvasW, canvasH, fontKai);
                 if (!useEnglishGreeting && currentAspectMode !== 'landscape') renderGreetingStr = renderGreetingStr.replace(/\s+/g, '');
             }
@@ -4622,7 +4629,7 @@ if ('serviceWorker' in navigator) {
 }
 
 // 🌸 版本序號（每次更新改這裡，sw.js 的 VERSION 也改成同一個）
-var APP_VERSION = 'v261205';
+var APP_VERSION = 'v261206b';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
