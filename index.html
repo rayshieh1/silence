@@ -3379,19 +3379,17 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
         
         // 🌸 網址浮水印＋日期：小字、半透明；橫式放左下角，直式放右下角（避開「靜思語錄」字樣）
         //    用自己的照片當背景時，圖上不放我的網址（「靜思語錄」出處字樣仍保留）
-        //    開了日期鈕：日期在網址正上方，日期 14px；網址放大到和日期差不多寬（最大 16px）；金句很滿放不下就把日期（連帶網址）一號一號縮小，最小 11px
+        //    網址字級固定 16px（有沒有放日期都一樣）；開了日期鈕：日期在網址正上方，日期 14px；金句很滿放不下就把日期一號一號縮小，最小 11px（網址不縮）
         var dateStr = showDateOnImage ? dateOnImageText() : '';
         // 橫式開了日期：這兩行（日期＋網址）的下緣和右邊「靜思語錄」同高（離底 35px）；直式、沒開日期時網址離底 10px（原本的位置）
         var wmBottom = (dateStr && currentAspectMode === 'landscape') ? (canvasH - 35) : (canvasH - 10);
-        var urlFs = 11;
+        var urlFs = 16;              // 網址字級固定 16px（不管有沒有放日期都一樣）
         var dateFs = 14;
         var wmRight = (quoteRightX > 0) ? Math.min(canvasW - 10, Math.round(quoteRightX)) : canvasW - 14;   // 直式：日期、網址的右緣（切齊最右欄金句的右緣）
         var dateAtLeft = false;      // 直式：右下角的金句欄太長、日期縮到最小還是放不下時，日期改放左下角（網址不動）
         var dateFont = function(sz) { return '600 ' + sz + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", Arial, sans-serif'; };
         var urlFont = function(sz) { return '600 ' + sz + 'px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif'; };
         if (dateStr) {
-            ctx.font = urlFont(100);
-            var urlW100 = ctx.measureText(WATERMARK_TEXT).width || 600;
             var sizes = [14, 13, 12, 11];
             // 擋在日期上方的金句最下緣：橫式看整個金句，直式只看左右範圍和日期重疊的欄（含左邊直排的「靜思語錄」）
             var needBottomFor = function(x1, x2) {
@@ -3409,7 +3407,6 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
                 dateFs = sizes[si];
                 ctx.font = dateFont(dateFs);
                 var dW = ctx.measureText(dateStr).width;
-                urlFs = Math.max(11, Math.min(16, Math.floor(dW * 100 / urlW100)));
                 var dateTopY = wmBottom - urlFs - 4 - dateFs;            // 日期最上緣
                 var needBottom = needBottomFor(wmRight - dW, wmRight);
                 if (currentAspectMode === 'landscape') needBottom = quoteBottomY;
@@ -3417,7 +3414,7 @@ function openMorningModal(aphorismText, aspectMode, cardId) {
             }
             if (!fitted && currentAspectMode !== 'landscape') {
                 // 右下放不下：日期改左下角（和網址同一條底線），網址維持 11px 在右下
-                dateAtLeft = true; urlFs = 11;
+                dateAtLeft = true;
                 for (var sj = 0; sj < sizes.length; sj++) {
                     dateFs = sizes[sj];
                     ctx.font = dateFont(dateFs);
@@ -3479,6 +3476,15 @@ function closeMorningModal() {
     document.getElementById('morningModal').style.display = 'none';
     clearCustomBackground(null, true);       // 關掉圖頁就把使用者的照片從記憶體清掉
 }
+
+// 🌸 電腦：在問候圖頁按 ESC＝按 ✕，回到金句頁（若上面還有說明視窗，先關掉說明視窗；選背景圖面板開著時也一併關掉）
+document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape' && e.key !== 'Esc') return;
+    var notice = document.querySelector('.notice-overlay.show');
+    if (notice) { notice.click(); return; }
+    var mm = document.getElementById('morningModal');
+    if (mm && mm.style.display !== 'none' && getComputedStyle(mm).display !== 'none') closeMorningModal();
+});
 
 function downloadCurrentMorningImage() {
     closeBgPicker();      // 選背景圖的面板開著時，先關掉，回到問候圖再下載／傳送，才看得到是哪一張
@@ -4783,7 +4789,7 @@ if ('serviceWorker' in navigator) {
     ov.addEventListener('load', sync);
 })();
 
-var APP_VERSION = 'v261206f';
+var APP_VERSION = 'v261206g';
 document.getElementById('appVersion').textContent = APP_VERSION;
 
 // 🌸 安裝鈕
